@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.git
+.venv
+venv/
+env/
+.env
+
+# Ignorar archivos temporales o de datos locales si lo prefieres
+# data/jobs_raw.json 

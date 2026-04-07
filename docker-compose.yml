@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  scraper_get_jobs:
+    build: .
+    image: perfiles_pro_scraper
+    container_name: getonboard_scraper
+    # Montamos el directorio "data" local hacia el contenedor.
+    # Así, cuando el scraper guarde los JSON o CSV, aparecerán en tu máquina local.
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python scraper/getonboard_jobs.py
+
+  process_jobs:
+    build: .
+    image: perfiles_pro_scraper
+    container_name: getonboard_process
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python scraper/process_jobs.py
